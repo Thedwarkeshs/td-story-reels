@@ -1,0 +1,13 @@
+.env
+.venv/
+node_modules/
+out/
+voice/cache/
+__pycache__/
+.remotion/
+sets/
+!sets/.gitkeep
+brand/
+music/*
+!music/README.md
+*.log

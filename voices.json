@@ -1,0 +1,142 @@
+{
+ "model": "eleven_v4",
+ "note": "ElevenLabs Voice Library voices (Hindi). If a voice_id 404s, add it to your account from the Voice Library or swap it. tempo = speed-up after TTS (rubberband). lufs = per-voice loudness.",
+ "codes": {
+  "N": "founder",
+  "K": "founder",
+  "P": "wife",
+  "H": "customer",
+  "D": "expert",
+  "F": "papa",
+  "M": "mummy",
+  "W": "friend",
+  "V": "villain",
+  "S": "customer_f"
+ },
+ "founder": {
+  "voice_id": "9CMKpv5ukMKcBKhBe4Ff",
+  "name": "Vardaan - Cheerful, Witty and Energetic",
+  "role": "main character (young D2C founder), also narrates",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "tempo": 1.12,
+  "lufs": -15.0
+ },
+ "wife": {
+  "voice_id": "gHu9GtaHOXcSqFTK06ux",
+  "name": "Anjali - Warm, Cheerful and Clear",
+  "role": "founder's wife",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "tempo": 1.0,
+  "lufs": -16.0
+ },
+ "customer": {
+  "voice_id": "zT03pEAEi0VHKciJODfn",
+  "name": "Raju - Clear, Natural and Warm",
+  "role": "male customer",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "tempo": 1.08,
+  "lufs": -16.0
+ },
+ "expert": {
+  "voice_id": "8ursn6Hp3QzKo5nsChno",
+  "name": "Vedish - Deep and Authoritative",
+  "role": "calm mentor / channel voice on the end card",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "tempo": 1.1,
+  "lufs": -16.0
+ },
+ "papa": {
+  "voice_id": "iLpGCYkFnnGoa4bBSlqm",
+  "name": "Nazir Qureshi - Senior Matured Narrator",
+  "role": "founder's father, old shopkeeper",
+  "settings": {
+   "stability": 0.6,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "tempo": 1.0,
+  "lufs": -16.0
+ },
+ "mummy": {
+  "voice_id": "wSMP2ehaozb5I36yi8vg",
+  "name": "Dulari Didi - Gentle Old Aunty Character",
+  "role": "founder's mother",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "tempo": 1.0,
+  "lufs": -16.0
+ },
+ "friend": {
+  "voice_id": "IvLWq57RKibBrqZGpQrC",
+  "name": "Rian - Energetic Hindi Conversational",
+  "role": "friend / agency guy on a call",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "tempo": 1.08,
+  "lufs": -16.0
+ },
+ "villain": {
+  "voice_id": "WffdYtALnWHwMOtLM7Hk",
+  "name": "Jeet - Expressive Bollywood Villain",
+  "role": "comic villain",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "tempo": 1.05,
+  "lufs": -16.0
+ },
+ "customer_f": {
+  "voice_id": "Ms9OTvWb99V6DwRHZn6q",
+  "name": "Monika Sogam - Deep and Clear",
+  "role": "female customer",
+  "settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "tempo": 1.05,
+  "lufs": -16.0
+ }
+}

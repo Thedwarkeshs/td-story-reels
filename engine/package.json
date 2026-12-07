@@ -1,0 +1,15 @@
+{
+  "name": "td-story-reels-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion engine for animated story reels (1080x1920).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts --public-dir=.."
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.526",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "remotion": "4.0.526"
+  }
+}

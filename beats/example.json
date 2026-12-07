@@ -1,0 +1,18 @@
+{
+  "id": "example",
+  "title": "Pehla Order (example)",
+  "music": "music/bed.mp3",
+  "music_loop": true,
+  "vo_in": 0.15,
+  "vo_tail": 0.3,
+  "notes": "Example story reel. Plates come from tools/gen_image.sh with the prompts in beats/example.plates.md. Field reference: docs/BEATS.md.",
+  "beats": [
+    {"who": "N", "plate": "ex-bed-night", "cam": {"type": "push", "focus": [320, 1150]}, "chip": "Website ka [pehla din.]", "pill": "🌙 Raat [2:47] baje", "sfx": ["tick@0.9"], "say": "[softly] मेरी website का पहला दिन। रात दो बजकर सैंतालीस मिनट…"},
+    {"who": "N", "plate": "ex-bed-night", "cam": {"type": "insert", "focus": [320, 1150]}, "card": "notif", "notif": {"order": "#1001", "sub": "₹1,499 · COD"}, "dur": 2.6, "sfx": ["buzz@0.05", "ding@0.25"]},
+    {"who": "K", "plate": "ex-bed-awake", "cam": {"type": "punch", "focus": [380, 1050]}, "bubble": {"text": "Pooja! [ORDER AAYA HAI!!]", "x": 430, "y": 700, "tail": "down"}, "sfx": ["pop"], "say": "[excited] पूजा! Order आया है!!"},
+    {"who": "P", "plate": "ex-bed-awake", "cam": {"type": "cu", "focus": [760, 1100]}, "bubble": {"text": "Subah [dekh lena…] 😴", "x": 600, "y": 760, "tail": "down"}, "hold": 0.3, "sfx": ["pop"], "say": "[sleepy] सुबह देख लेना…"},
+    {"who": "N", "plate": "ex-godown", "cam": {"type": "wide", "focus": [540, 1000]}, "pill": "☀️ Subah [7:00]", "chip": "Neend kahan aani thi. [Khud pack] kiya.", "sfx": ["whoosh@0", "stamp@1.6"], "say": "नींद कहाँ आनी थी। सुबह सात बजे खुद pack किया।"},
+    {"who": "N", "plate": "ex-godown", "cam": {"type": "push", "focus": [540, 1000]}, "card": "frame", "chip": "Aaj bhi [deewar pe] laga hai.", "chipAt": "bottom", "dur": 3.2, "sfx": ["stamp@0.4"], "say": "वो पहला order आज भी दीवार पे लगा है।"},
+    {"who": "D", "plate": "end", "cam": {"type": "end"}, "card": "end", "end": {"l1": "Pehla online order", "l2": "kabhi nahi bhoolta.", "l3": "Aapka kab aaya tha?"}, "hold": 1.5, "sfx": ["typing@3.0", "pop@4.0"], "say": "आपका पहला order कब आया था? Comment करो।"}
+  ]
+}
