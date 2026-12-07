@@ -36,12 +36,20 @@ if [ "$CHECK" = 0 ]; then
   fi
 fi
 for c in git ffmpeg python3 node npm; do have $c && ok "$c $($c --version 2>&1 | head -1 | cut -c1-60)" || no "$c"; done
-have ffmpeg && { ffmpeg -hide_banner -filters 2>/dev/null | grep -q rubberband && ok "ffmpeg rubberband filter (voice speed-up)" || no "ffmpeg without rubberband: voices with tempo != 1.0 fail (set tempo 1.0 in voices.json or install a full ffmpeg build)"; }
+have ffmpeg && { FILTERS="$(ffmpeg -hide_banner -filters 2>/dev/null)"; [[ "$FILTERS" == *rubberband* ]] && ok "ffmpeg rubberband filter (voice speed-up)" || no "ffmpeg without rubberband: voices with tempo != 1.0 fail (set tempo 1.0 in voices.json or install a full ffmpeg build)"; }
 
 step "Python venv (.venv)"
 if [ "$CHECK" = 0 ]; then
-  [ -x .venv/bin/python ] || python3 -m venv .venv
-  .venv/bin/python -m pip install -q --upgrade pip && .venv/bin/python -m pip install -q -r requirements.txt
+  # uv first (fast, works where python3-venv/ensurepip is missing); installs uv itself if needed
+  have uv || [ -x "$HOME/.local/bin/uv" ] || curl -LsSf https://astral.sh/uv/install.sh | sh >/dev/null 2>&1
+  UV="$(command -v uv || echo "$HOME/.local/bin/uv")"
+  if [ -x "$UV" ]; then
+    [ -x .venv/bin/python ] || "$UV" venv -q --python 3.12 .venv
+    "$UV" pip install -q --python .venv/bin/python -r requirements.txt
+  else
+    [ -x .venv/bin/python ] || python3 -m venv .venv
+    .venv/bin/python -m pip install -q --upgrade pip && .venv/bin/python -m pip install -q -r requirements.txt
+  fi
 fi
 [ -x .venv/bin/python ] && .venv/bin/python -c "import numpy, scipy, soundfile, pyloudnorm, requests, PIL" 2>/dev/null && ok "numpy scipy soundfile pyloudnorm requests pillow" || no "python deps (.venv)"
 [ -x .venv/bin/python ] && .venv/bin/python -c "import faster_whisper" 2>/dev/null && ok "faster-whisper (listen check)" || no "faster-whisper"
@@ -73,7 +81,9 @@ for target in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HERMES_SKILLS" "$HO
   [ "$CHECK" = 0 ] && mkdir -p "$target"
   for s in skills/*/; do
     n="$(basename "$s")"; dest="$target/$n"
-    if [ -e "$dest" ] && [ ! -L "$dest" ]; then echo "  skip $dest (a real folder is already there)"; continue; fi
+    if [ -e "$dest" ] || [ -L "$dest" ]; then  # never replace someone else's skill of the same name
+      case "$(readlink "$dest" 2>/dev/null)" in "$ROOT/skills/"*) ;; *) echo "  skip $dest (another skill with this name is already there)"; continue;; esac
+    fi
     [ "$CHECK" = 0 ] && ln -sfn "$ROOT/skills/$n" "$dest"
   done
   [ -L "$target/story-reel" ] && ok "linked into $target" || no "skills not linked into $target"
