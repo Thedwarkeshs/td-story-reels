@@ -173,8 +173,14 @@ def timeline(rid: str, style: str):
         beats.append({**{k: v for k, v in b.items() if k not in ('sfx', 'hold', 'dur', 'say', 'audio', 'tempo')}, 'start': round(t, 3), 'dur': d})
         t += d
     have = [p for p in plates(spec) if (ROOT / f'sets/{style}/{p}.png').exists()]
-    tl = {'id': rid, 'style': style, 'duration': round(t, 3), 'beats': beats, 'have': have, 'audio': f'out/{rid}-mix.wav', 'avatar': (ROOT / 'brand/avatar.png').exists()}
+    clips = {p: clip_dur(ROOT / f'sets/{style}/{p}.mp4') for p in plates(spec) if (ROOT / f'sets/{style}/{p}.mp4').exists()}
+    tl = {'id': rid, 'style': style, 'duration': round(t, 3), 'beats': beats, 'have': have, 'clips': clips, 'audio': f'out/{rid}-mix.wav', 'avatar': (ROOT / 'brand/avatar.png').exists()}
     return tl, events, spec, vo
+
+
+def clip_dur(f: Path) -> float:
+    """Seconds of an image-to-video plate clip (sets/<style>/<plate>.mp4)."""
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)]).decode().strip())
 
 
 def run(cmd: list, props: Path):

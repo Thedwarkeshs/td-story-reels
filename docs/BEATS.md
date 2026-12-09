@@ -17,7 +17,7 @@
 | `say` | Spoken line, Devanagari + Latin English. `[excited]`, `[softly]`, `[sleepy]` = delivery tags (not spoken). No `say` = silent beat. |
 | `audio` | Pre-recorded line instead of TTS (path from repo root, any wav). Same loudness chain. |
 | `tempo` | Speed for this line (1.0 = as generated). Default comes from the voice in `voices.json`. |
-| `plate` | Plate name in `sets/2d/` without `.png`. `"split"` = two plates side by side (see `cam`), `"end"` = end card only. |
+| `plate` | Plate name in `sets/2d/` without `.png`. If `sets/2d/<plate>.mp4` exists (an image-to-video clip made from that plate), it plays instead of the still, slowed to fill a longer beat; the camera move still applies. `"split"` = two plates side by side (see `cam`), `"end"` = end card only. |
 | `cam.type` | `wide` (slow 5% drift), `push` (push-in 16%), `cu` (close-up 1.45x), `punch` (fast zoom-out hit), `insert` (1.25x hold), `split`, `end`. |
 | `cam.focus` | `[x, y]` in plate pixels the camera centres on. Split: `left`, `right` plate names, `lfocus`, `rfocus` (x only). |
 | `chip` | Caption box. `[word]` = highlighted. `chipAt: "bottom"` or `chipTop: <px>`. |

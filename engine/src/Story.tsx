@@ -2,7 +2,7 @@
 // Timeline comes from engine/story.py. style only picks the plate folder (sets/2d | sets/3d).
 // New reel-specific card? Add it to cards.tsx (or a new file), add a field to Beat, render it in Overlay.
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Call, End, FONT, FrameSlip, Hl, Notif, Order1002, Orders, type OrdersSpec, Review, Stack, type StackItem, T, Tag, WallSlip, Zzz} from './cards';
 
 type Cam = {type: 'wide' | 'push' | 'cu' | 'punch' | 'insert' | 'split' | 'end'; focus?: [number, number]; left?: string; right?: string; lfocus?: number; rfocus?: number};
@@ -15,15 +15,18 @@ export type Beat = {
   tag?: string; grade?: 'night' | 'dark' | 'sepia'; chipTop?: number; pillTop?: number; orders?: OrdersSpec; wallslip?: boolean;
   notif?: {order: string; sub: string}; stack?: StackItem[]; zzz?: [number, number][]; end?: {l1: string; l2: string; l3?: string; foot?: string}; dim?: number; cardTop?: number;
 };
-export type StoryTimeline = {id: string; style: '2d' | '3d'; duration: number; beats: Beat[]; have?: string[]; audio?: string; avatar?: boolean};
+export type StoryTimeline = {id: string; style: '2d' | '3d'; duration: number; beats: Beat[]; have?: string[]; clips?: Record<string, number>; audio?: string; avatar?: boolean};
 
 const W = 1080, H = 1920;
 const fonts = delayRender('fonts');
 Promise.all([['Archivo', 'Archivo.ttf'], ['BigShoulders', 'BigShoulders.ttf']].map(([family, file]) =>
   new FontFace(family, `url(${staticFile(`fonts/${file}`)})`, {weight: '100 900'}).load().then((f) => document.fonts.add(f)))).then(() => continueRender(fonts));
 
-const Plate: React.FC<{name: string; style: string; have: string[]}> = ({name, style, have}) =>
-  have.includes(name)
+// A sets/<style>/<plate>.mp4 (image-to-video clip) plays instead of the .png; slowed down to fill a longer beat.
+const Plate: React.FC<{name: string; style: string; have: string[]; clips?: Record<string, number>; dur?: number}> = ({name, style, have, clips = {}, dur = 0}) =>
+  clips[name]
+    ? <OffthreadVideo muted src={staticFile(`sets/${style}/${name}.mp4`)} playbackRate={dur > clips[name] ? clips[name] / dur : 1} style={{width: W, height: H, display: 'block', objectFit: 'cover'}} />
+    : have.includes(name)
     ? <Img src={staticFile(`sets/${style}/${name}.png`)} style={{width: W, height: H, display: 'block'}} />
     : <div style={{width: W, height: H, background: 'repeating-linear-gradient(45deg,#5d5d5d 0 40px,#666 40px 80px)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: `800 54px ${FONT}`, color: '#ddd', textAlign: 'center'}}>
         {name}<br />({style}) art pending
@@ -36,7 +39,7 @@ const view = (f: [number, number], s: number, k: number) => {
   return `translate(${tx}px,${ty}px) scale(${s})`;
 };
 
-const Scene: React.FC<{b: Beat; style: string; have: string[]}> = ({b, style, have}) => {
+const Scene: React.FC<{b: Beat; style: string; have: string[]; clips?: Record<string, number>}> = ({b, style, have, clips}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig();
   const p = Math.min(1, frame / (b.dur * fps));
   const f = b.cam.focus ?? [W / 2, H / 2];
@@ -44,7 +47,7 @@ const Scene: React.FC<{b: Beat; style: string; have: string[]}> = ({b, style, ha
   if (b.cam.type === 'split') {
     const half = (name: string, fx: number, x: number) => (
       <div style={{position: 'absolute', left: x, top: 0, width: W / 2, height: H, overflow: 'hidden'}}>
-        <div style={{transform: `translateX(${Math.min(0, Math.max(W / 2 - W, W / 4 - fx))}px)`}}><Plate name={name} style={style} have={have} /></div>
+        <div style={{transform: `translateX(${Math.min(0, Math.max(W / 2 - W, W / 4 - fx))}px)`}}><Plate name={name} style={style} have={have} clips={clips} dur={b.dur} /></div>
       </div>
     );
     return <>{half(b.cam.left!, b.cam.lfocus ?? W / 2, 0)}{half(b.cam.right!, b.cam.rfocus ?? W / 2, W / 2)}<div style={{position: 'absolute', left: W / 2 - 4, width: 8, top: 0, bottom: 0, background: T.ink}} /></>;
@@ -61,7 +64,7 @@ const Scene: React.FC<{b: Beat; style: string; have: string[]}> = ({b, style, ha
   const dim = b.dim ? interpolate(frame, [0, 9], [0, b.dim], {extrapolateRight: 'clamp'}) : b.card === 'notif' ? 0.55 : b.card === 'frame' ? interpolate(frame / fps, [0, 0.2, 1.25, 1.6], [0, 0.55, 0.55, 0], {extrapolateRight: 'clamp'}) : 0;
   return (
     <>
-      <div style={{position: 'absolute', inset: 0, transformOrigin: '0 0', transform: tf, filter: [b.card === 'notif' ? 'blur(5px)' : '', grade ?? ''].join(' ').trim() || undefined}}><Plate name={b.plate} style={style} have={have} />{b.wallslip && <WallSlip />}</div>
+      <div style={{position: 'absolute', inset: 0, transformOrigin: '0 0', transform: tf, filter: [b.card === 'notif' ? 'blur(5px)' : '', grade ?? ''].join(' ').trim() || undefined}}><Plate name={b.plate} style={style} have={have} clips={clips} dur={b.dur} />{b.wallslip && <WallSlip />}</div>
       {dim > 0 && <AbsoluteFill style={{background: `rgba(0,0,0,${dim})`}} />}
     </>
   );
@@ -124,13 +127,13 @@ const Overlay: React.FC<{b: Beat; i: number; beats: Beat[]; avatar?: boolean}> =
   );
 };
 
-export const Story: React.FC<StoryTimeline> = ({style, beats, have = [], audio, avatar}) => {
+export const Story: React.FC<StoryTimeline> = ({style, beats, have = [], clips, audio, avatar}) => {
   const {fps} = useVideoConfig();
   return (
     <AbsoluteFill style={{background: T.ink}}>
       {beats.map((b, i) => (
         <Sequence key={i} from={Math.round(b.start * fps)} durationInFrames={Math.round((b.start + b.dur) * fps) - Math.round(b.start * fps)}>
-          <Scene b={b} style={style} have={have} />
+          <Scene b={b} style={style} have={have} clips={clips} />
           <Overlay b={b} i={i} beats={beats} avatar={avatar} />
         </Sequence>
       ))}
