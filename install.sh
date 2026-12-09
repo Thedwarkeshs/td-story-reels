@@ -4,10 +4,11 @@
 #   ./install.sh --check       only report what is missing
 #   ./install.sh --with-earshot  also install earshot (audio QC + MIT SFX bank, pulls CPU torch ~1 GB)
 #   ./install.sh --no-smoke    skip the test render
+#   ./install.sh --no-codex    skip the Codex CLI (Hermes: use the image_gen tool, provider openai-codex)
 set -uo pipefail
 cd "$(dirname "$0")"; ROOT="$PWD"
-CHECK=0; EARSHOT=0; SMOKE=1
-for a in "$@"; do case "$a" in --check) CHECK=1;; --with-earshot) EARSHOT=1;; --no-smoke) SMOKE=0;; *) echo "unknown flag $a"; exit 1;; esac; done
+CHECK=0; EARSHOT=0; SMOKE=1; CODEX=1
+for a in "$@"; do case "$a" in --check) CHECK=1;; --with-earshot) EARSHOT=1;; --no-smoke) SMOKE=0;; --no-codex) CODEX=0;; *) echo "unknown flag $a"; exit 1;; esac; done
 ok() { printf '  \033[32mok\033[0m  %s\n' "$*"; }
 no() { printf '  \033[31mmissing\033[0m  %s\n' "$*"; MISSING=1; }
 step() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
@@ -62,10 +63,12 @@ fi
 [ -f engine/node_modules/@remotion/cli/remotion-cli.js ] && ok "remotion $(node -p "require('./engine/node_modules/remotion/package.json').version" 2>/dev/null)" || no "engine/node_modules (run: cd engine && npm install)"
 
 step "Codex CLI (image generation)"
-if [ "$CHECK" = 0 ] && ! have codex && have npm; then
+if [ "$CODEX" = 0 ]; then ok "skipped (--no-codex): images via Hermes image_gen"
+elif [ "$CHECK" = 0 ] && ! have codex && have npm; then
   npm install -g @openai/codex --loglevel=error 2>/dev/null || { npm install -g --prefix "$HOME/.local" @openai/codex --loglevel=error && echo "  added to ~/.local/bin (put it on PATH)"; }
 fi
-if have codex; then
+if [ "$CODEX" = 0 ]; then :
+elif have codex; then
   ok "$(codex --version 2>&1 | head -1)"
   codex login status >/dev/null 2>&1 && ok "codex logged in" || no "codex login: run  codex login --device-auth  (ChatGPT account; open the link on your phone). Hermes users can use image_gen with provider openai-codex instead."
 else no "codex CLI (npm install -g @openai/codex)"; fi

@@ -14,7 +14,7 @@ Read `docs/PLAYBOOK.md` first (what makes these reels work: hook, script, visual
 
 ## 1. Story and script
 - Format that works: a relatable first-time founder moment (first order, first bad review, first payout, first ad that worked), 6-15 beats, one emotional turn, one lesson, end card with a comment keyword.
-- Copying a reference reel: follow it beat for beat with your own cast and numbers; never reuse its art, voice or exact words.
+- Copying a reference reel: follow it beat for beat with your own cast and numbers; never reuse its art or voice. Transcribe it with `tools/whisper_check.py <reference.mp4> --model medium` (small mishears words) and mark unsure words `[?]` for a human.
 - Write Hinglish in Roman script for on-screen text (`chip`, `bubble`, `pill`), and the spoken line in `say` in Devanagari with English words in Latin (`मेरी website का पहला दिन`). This is what makes ElevenLabs pronounce Hinglish well.
 - Numbers on screen are typeset by the engine (cards, chips). Never ask the image model to draw text or numbers.
 - Fact-check every outside claim (fees, platform rules, laws) on a primary page and reword what you cannot verify.
@@ -29,6 +29,7 @@ Read `docs/PLAYBOOK.md` first (what makes these reels work: hook, script, visual
 - Look at every plate before using it: wrong number of people, a second phone, stray text, extra fingers, a character on the wrong side of the frame. Regenerate the bad ones; each costs one image.
 - Keep the left/right placement of each character consistent across plates; bubbles point at screen positions.
 - Plates you don't have yet render as grey "art pending" placeholders, so you can build timing first.
+- Motion (optional, paid): turn each approved plate into a 5 s image-to-video clip (e.g. Kling 2.5 at 720p, start frame = the plate, static camera, prompt the one action: walking, lifting, tapping the phone, steam rising) and save it as `sets/2d/<plate>.mp4`. The engine plays it instead of the png. Check each clip for morphing faces, extra limbs and props that change. Only after the stills are approved.
 
 ## 3. Beats file
 - Copy `beats/example.json` to `beats/<id>.json` (id = short slug or number). One beat per script row.

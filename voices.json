@@ -1,6 +1,6 @@
 {
  "model": "eleven_v4",
- "note": "ElevenLabs Voice Library voices (Hindi). If a voice_id 404s, add it to your account from the Voice Library or swap it. tempo = speed-up after TTS (rubberband). lufs = per-voice loudness.",
+ "note": "ElevenLabs Voice Library voices (Hindi). Library voices need a PAID ElevenLabs plan through the API: on the free plan they return 402. Free plan: swap voice_id for a default voice (e.g. Liam TX3LPaxmHKxFdv7VOQHJ, Brian nPczCjzI2devNBz1zQrb) with eleven_v4, and note the free plan is non-commercial with attribution. If a voice_id 404s, add it to your account from the Voice Library or swap it. tempo = speed-up after TTS (rubberband). lufs = per-voice loudness.",
  "codes": {
   "N": "founder",
   "K": "founder",

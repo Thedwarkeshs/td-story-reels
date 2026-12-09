@@ -5,7 +5,9 @@ description: "Use when generating per-line voiceovers with the ElevenLabs API (w
 
 # ElevenLabs voiceover
 
-Voice is ElevenLabs only. Key comes from the `ELEVENLABS_API_KEY` environment variable; never put it in a file in the repo.
+Voice is ElevenLabs only. Key comes from the `ELEVENLABS_API_KEY` environment variable or the git-ignored repo `.env`; never commit it or paste it in chat.
+
+Plans: Voice Library voices need a paid plan through the API (free plan returns `402 Payment Required`); default voices work on free with `eleven_v4`. The free plan is non-commercial and needs attribution, so a client reel that will be posted needs a paid plan (Starter or up). Check `GET /v1/user/subscription` before a batch.
 
 | Task | Read |
 |---|---|
