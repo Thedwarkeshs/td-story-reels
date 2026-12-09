@@ -5,7 +5,7 @@ description: Use when making an animated D2C story reel (Hinglish, 9:16, illustr
 
 # Story reel
 
-One reel = one `beats/<id>.json` + its plates in `sets/2d/` + `engine/story.py <id>`. The repo root is the working folder (`cd` into it first). Field reference: `docs/BEATS.md`. Worked example: `beats/example.json` + `beats/example.plates.md`.
+Read `docs/PLAYBOOK.md` first (what makes these reels work: hook, script, visuals, voice, process). One reel = one `beats/<id>.json` + its plates in `sets/2d/` + `engine/story.py <id>`. The repo root is the working folder (`cd` into it first). Field reference: `docs/BEATS.md`. Worked example: `beats/example.json` + `beats/example.plates.md`.
 
 ## 0. Before you start
 - Setup done? `./install.sh --check` prints what is missing. Voice needs `ELEVENLABS_API_KEY` in `.env`; plates need `codex login` (or Hermes `image_gen` with provider openai-codex).
